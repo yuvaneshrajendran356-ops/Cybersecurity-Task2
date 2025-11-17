@@ -1,0 +1,32 @@
+# Task 2 — Nmap & Vulnerability Report
+
+**Target IP:** `127.0.0.1`
+192.168.153.129
+
+## Repository structure
+
+tasknum2/
+├─ nmap_topports_127.0.0.1.txt
+├─ nmap_syn_allports_127.0.0.1.txt
+├─ nmap_aggressive_127.0.0.1.txt
+├─ nmap_vuln_127.0.0.1.txt
+├─ nmap_http_127.0.0.1.txt
+├─ evidence/
+└─ REPORT.md
+
+**Preparation**
+
+mkdir -p ~/tasknum2 && cd ~/tasknum2
+ping -c 3 127.0.0.1
+
+**Recon & Nmap scans**
+
+
+sudo nmap -Pn -T4 -p 1-1024 -oN nmap_topports_127.0.0.1.txt 127.0.0.1
+sudo nmap -sS -p- -T4 -oN nmap_syn_allports_127.0.0.1.txt 127.0.0.1
+sudo nmap -A -sV -sC -oN nmap_aggressive_127.0.0.1.txt 127.0.0.1
+
+**Quick vulnerability checks**
+
+sudo nmap --script vuln -oN nmap_vuln_127.0.0.1.txt 127.0.0.1
+sudo nmap -p 80,443 --script http-vuln*,http-enum -oN nmap_http_127.0.0.1.txt 127.0.0.1
